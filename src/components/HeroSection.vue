@@ -5,96 +5,68 @@ const photoError = ref(false)
 </script>
 
 <template>
-  <section class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 flex items-center pt-14 relative overflow-hidden">
+  <section class="relative pt-28 md:pt-32 pb-16 md:pb-20 overflow-hidden">
+    <!-- Grand cercle décoratif en arrière-plan -->
+    <div class="absolute -right-40 -top-40 w-[38rem] h-[38rem] rounded-full border border-ink/10 pointer-events-none"></div>
+    <div class="absolute -right-24 -top-24 w-[26rem] h-[26rem] rounded-full border border-ink/10 pointer-events-none"></div>
 
-    <!-- Orbs décoratifs -->
-    <div class="absolute top-20 right-10 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-20 left-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-5">
+      <div class="grid md:grid-cols-12 gap-10 md:gap-12 items-center">
 
-    <div class="max-w-6xl mx-auto px-4 py-24 w-full">
-      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-
-        <!-- Texte -->
-        <div class="flex-1">
-
-          <!-- Badge disponibilité -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-8">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            {{ t.hero.available }}
-          </div>
-
-          <!-- Nom -->
-          <h1 class="text-5xl sm:text-6xl font-black text-white leading-tight mb-4">
-            Rodrigue<br>
-            <span class="text-sky-400">Tchanga</span>
-          </h1>
-
-          <!-- Titre -->
-          <p class="text-xl text-slate-300 font-medium mb-2">{{ t.hero.role }}</p>
-          <p class="text-sky-500/80 text-sm font-semibold tracking-widest uppercase mb-6">{{ t.hero.years }}</p>
-
-          <!-- Tagline -->
-          <p class="text-slate-400 text-base leading-relaxed mb-10 max-w-xl">
-            {{ t.hero.tagline }}
+        <!-- Texte : promesse, accroche et boutons regroupés face à la photo -->
+        <div class="md:col-span-7 lg:col-span-8">
+          <p v-reveal class="inline-flex items-center gap-2 text-base text-ink/80 bg-paper-deep rounded-full px-3 py-1.5 mb-7">
+            <span class="relative flex w-2 h-2">
+              <span class="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-60"></span>
+              <span class="relative w-2 h-2 rounded-full bg-emerald-600"></span>
+            </span>
+            {{ t.hero.availableClient }}
           </p>
 
-          <!-- CTA -->
-          <div class="flex flex-wrap gap-3">
-            <a
-              href="#contact"
-              class="px-6 py-3 bg-sky-500 hover:bg-sky-400 text-white text-sm font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-sky-500/25 hover:-translate-y-0.5"
-            >
-              {{ t.hero.contactBtn }}
+          <h1 v-reveal="100" class="font-display text-ink text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.15] sm:leading-[1.15] tracking-tight">
+            {{ t.hero.headline }}
+            <em class="text-accent">{{ t.hero.headlineAccent }}</em>
+          </h1>
+
+          <p v-reveal="150" class="mt-7 max-w-2xl text-base md:text-lg text-ink-soft leading-relaxed">
+            {{ t.hero.pitch }}
+          </p>
+
+          <div v-reveal="200" class="mt-9 flex flex-wrap items-center gap-6">
+            <a href="#contact"
+              class="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-ink text-paper font-medium hover:bg-accent transition-colors">
+              {{ t.hero.startBtn }}
+              <span class="w-9 h-9 rounded-full bg-paper text-ink flex items-center justify-center transition-transform group-hover:rotate-[-45deg]">→</span>
             </a>
-            <a
-              href="#projects"
-              class="px-6 py-3 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold rounded-xl border border-white/10 transition-all"
-            >
-              {{ t.hero.projectsBtn }}
+            <a href="#projects" class="text-ink font-medium underline underline-offset-4 decoration-accent/50 hover:decoration-accent">
+              {{ t.hero.casesBtn }}
             </a>
           </div>
-
-          <!-- Tech stack rapide -->
-          <div class="flex flex-wrap gap-2 mt-12">
-            <span v-for="tech in ['C# .NET', 'Vue 3', 'Angular', 'Azure', 'Docker', 'SQL']" :key="tech"
-              class="px-2.5 py-1 text-xs rounded bg-slate-700/60 text-slate-400 border border-slate-700"
-            >
-              {{ tech }}
-            </span>
-          </div>
-
         </div>
 
         <!-- Photo -->
-        <div class="flex-shrink-0 order-first lg:order-last">
-          <!-- Place ton fichier photo dans public/photo.jpg pour l'afficher -->
-          <div class="relative">
-            <img
-              v-if="!photoError"
-              src="/photo.jpg"
-              alt="Rodrigue Tchanga"
-              @error="photoError = true"
-              class="w-48 h-48 lg:w-64 lg:h-64 rounded-2xl object-cover shadow-2xl shadow-sky-500/20 border border-sky-500/20"
-            >
-            <div
-              v-if="photoError"
-              class="w-48 h-48 lg:w-64 lg:h-64 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-700 border border-sky-500/30 flex items-center justify-center shadow-2xl shadow-sky-500/10"
-            >
-              <span class="text-5xl lg:text-7xl font-black text-sky-400/80">RT</span>
-            </div>
-            <!-- Halo décoratif -->
-            <div class="absolute -inset-1 rounded-2xl bg-sky-500/10 blur-lg -z-10"></div>
-          </div>
-        </div>
-
+        <figure v-reveal="250" class="md:col-span-5 lg:col-span-4 relative w-full max-w-[16rem] sm:max-w-[18rem] md:max-w-[20rem] md:justify-self-end">
+          <div class="absolute inset-0 translate-x-3 translate-y-3 bg-steel-dark rounded-sm"></div>
+          <img
+            v-if="!photoError"
+            src="/photo.jpg"
+            alt="Rodrigue Tchanga"
+            @error="photoError = true"
+            class="relative w-full aspect-[4/5] object-cover object-top rounded-sm"
+          >
+          <div v-else class="relative w-full aspect-[4/5] bg-paper-deep rounded-sm flex items-center justify-center font-display text-6xl text-ink/40">RT</div>
+        </figure>
       </div>
-    </div>
 
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-600">
-      <span class="text-xs">scroll</span>
-      <i class="fas fa-chevron-down text-xs animate-bounce"></i>
+      <!-- Preuves -->
+      <ul class="grid sm:grid-cols-3 gap-3 mt-14 md:mt-16">
+        <li v-for="(p, i) in t.hero.proof" :key="p" v-reveal="i * 100"
+          :class="['bg-olive-light', 'bg-steel-light', 'bg-graphite-light'][i % 3]"
+          class="flex gap-3 items-start rounded-sm p-5 text-base text-ink/80 leading-snug">
+          <span :class="['text-olive-dark', 'text-steel-dark', 'text-graphite-dark'][i % 3]" class="font-display text-2xl leading-none">✳</span>
+          {{ p }}
+        </li>
+      </ul>
     </div>
-
   </section>
 </template>

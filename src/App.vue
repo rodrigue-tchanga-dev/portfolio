@@ -3,13 +3,12 @@ import { computed } from 'vue'
 import { lang, t, toggleLang } from './i18n.js'
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
-import AboutSection from './components/AboutSection.vue'
-import SkillsSection from './components/SkillsSection.vue'
-import ExperienceSection from './components/ExperienceSection.vue'
-import ProjectsSection from './components/ProjectsSection.vue'
+import PrestationsBand from './components/PrestationsBand.vue'
+import ServicesSection from './components/ServicesSection.vue'
+import CaseStudiesSection from './components/CaseStudiesSection.vue'
+import WhyMeSection from './components/WhyMeSection.vue'
+import ProcessSection from './components/ProcessSection.vue'
 import PartnersSection from './components/PartnersSection.vue'
-import BlogSection from './components/BlogSection.vue'
-import EducationSection from './components/EducationSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import CVPage from './components/CVPage.vue'
 import BlogPage from './components/BlogPage.vue'
@@ -32,21 +31,27 @@ const showBlog   = computed(() => params.has('blog') || params.has('post'))
   <BlogPage v-else-if="showBlog" />
 
   <!-- Portfolio principal -->
-  <div v-else class="font-sans text-slate-800 bg-white">
+  <div v-else class="font-body text-ink bg-paper antialiased selection:bg-accent selection:text-paper">
     <NavBar :t="t" :lang="lang" @toggle-lang="toggleLang" />
     <HeroSection :t="t" />
-    <AboutSection :t="t" />
-    <SkillsSection :t="t" />
-    <ExperienceSection :t="t" />
-    <ProjectsSection :t="t" />
+    <PrestationsBand :t="t" />
+    <ServicesSection :t="t" />
+    <CaseStudiesSection :t="t" />
+    <WhyMeSection :t="t" />
+    <ProcessSection :t="t" />
     <PartnersSection :t="t" />
-    <BlogSection :t="t" :lang="lang" />
-    <EducationSection :t="t" />
     <ContactSection :t="t" :lang="lang" />
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm">
-      © 2026 Rodrigue Tchanga · Strasbourg, France
+    <!-- Footer + lien discret pour ESN / recruteurs (le CV technique reste sur ?cv) -->
+    <footer class="bg-ink text-paper/85 text-base">
+      <div class="max-w-6xl mx-auto px-5 py-8 border-t border-paper/15 flex flex-col sm:flex-row gap-3 justify-between">
+        <span>© 2026 Rodrigue Tchanga</span>
+        <span class="flex flex-wrap gap-x-4 gap-y-1">
+          <span>{{ t.recruiters.text }}</span>
+          <a href="?cv" target="_blank" class="text-paper/80 hover:text-paper underline underline-offset-4 decoration-paper/25">{{ t.recruiters.link }}</a>
+          <a href="?blog" class="text-paper/80 hover:text-paper underline underline-offset-4 decoration-paper/25">{{ t.recruiters.blog }}</a>
+        </span>
+      </div>
     </footer>
   </div>
 </template>

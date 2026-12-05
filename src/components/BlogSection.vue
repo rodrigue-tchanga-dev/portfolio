@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { posts } from '../blog/index.js'
 import { series } from '../courses/index.js'
+import SectionHeader from './SectionHeader.vue'
 defineProps({ t: Object, lang: String })
 
 const latest = computed(() => posts.slice(0, 3))
@@ -14,80 +15,42 @@ function formatDate(dateStr, lang) {
 </script>
 
 <template>
-  <section id="blog" class="py-24 bg-slate-50">
-    <div class="max-w-6xl mx-auto px-4">
+  <section id="blog" class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-5">
+      <SectionHeader index="05" :label="t.blog.title" :title="t.blog.subtitle" />
 
-      <div class="text-center mb-14">
-        <p class="text-sky-600 text-sm font-semibold tracking-widest uppercase mb-3">{{ t.blog.title }}</p>
-        <h2 class="text-3xl font-bold text-slate-900 mb-3">{{ t.blog.subtitle }}</h2>
-      </div>
-
-      <!-- Séries de cours -->
-      <div v-if="series.length" class="flex flex-col gap-4 mb-8">
-        <a
-          v-for="s in series" :key="s.id"
-          :href="'?course=' + s.id"
-          class="group block bg-slate-900 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
-        >
-          <p class="text-sky-400 text-xs font-semibold tracking-widest uppercase mb-2">
-            {{ t.courses.label }} · {{ s.lessons.length }} {{ t.courses.lessonsCount }}
-          </p>
-          <h3 class="text-white font-bold text-base leading-snug mb-2 group-hover:text-sky-300 transition-colors">
-            {{ s.name[lang] }}
-          </h3>
-          <p class="text-slate-400 text-sm leading-relaxed mb-2">{{ s.description[lang] }}</p>
-          <span class="text-sky-400 font-semibold text-sm group-hover:underline">{{ t.courses.startSeries }}</span>
-        </a>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-        <a
-          v-for="post in latest" :key="post.slug"
-          :href="'?post=' + post.slug"
-          class="group block bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
-        >
-          <!-- Tags -->
-          <div class="flex flex-wrap gap-1.5 mb-4">
-            <span
-              v-for="tag in post.tags" :key="tag"
-              class="text-xs px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-100 font-medium"
-            >
-              {{ tag }}
+      <ul>
+        <li v-for="s in series" :key="s.id">
+          <a :href="'?course=' + s.id"
+            class="group grid md:grid-cols-12 gap-2 md:gap-8 py-7 border-t border-ink/10">
+            <span class="md:col-span-3 text-sm text-accent">
+              {{ t.courses.label }} · {{ s.lessons.length }} {{ t.courses.lessonsCount }}
             </span>
-          </div>
-
-          <!-- Title -->
-          <h3 class="text-slate-900 font-bold text-base leading-snug mb-2 group-hover:text-sky-600 transition-colors">
-            {{ post.title[lang] }}
-          </h3>
-
-          <!-- Summary -->
-          <p class="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-3">
-            {{ post.summary[lang] }}
-          </p>
-
-          <!-- Footer -->
-          <div class="flex items-center justify-between text-xs text-slate-400 pt-4 border-t border-slate-100">
-            <span>{{ formatDate(post.date, lang) }}</span>
-            <span class="flex items-center gap-1">
-              <i class="fas fa-clock"></i>
-              {{ post.readTime }} {{ t.blog.minRead }}
+            <span class="md:col-span-9">
+              <span class="block font-display text-3xl text-ink leading-tight group-hover:text-accent transition-colors">{{ s.name[lang] }}</span>
+              <span class="block text-ink-soft mt-2">{{ s.description[lang] }}</span>
             </span>
-          </div>
+          </a>
+        </li>
+        <li v-for="post in latest" :key="post.slug">
+          <a :href="'?post=' + post.slug"
+            class="group grid md:grid-cols-12 gap-2 md:gap-8 py-7 border-t border-ink/10">
+            <span class="md:col-span-3 text-sm text-ink/55">
+              {{ formatDate(post.date, lang) }} · {{ post.readTime }} {{ t.blog.minRead }}
+            </span>
+            <span class="md:col-span-9">
+              <span class="block font-display text-3xl text-ink leading-tight group-hover:text-accent transition-colors">{{ post.title[lang] }}</span>
+              <span class="block text-ink-soft mt-2 line-clamp-2">{{ post.summary[lang] }}</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="border-t border-ink/10 pt-8">
+        <a href="?blog" class="text-ink font-medium underline underline-offset-4 decoration-ink/30 hover:decoration-accent">
+          {{ t.blog.allArticles }} →
         </a>
       </div>
-
-      <!-- Voir tous -->
-      <div class="text-center">
-        <a
-          href="?blog"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 hover:bg-slate-700 text-white text-sm font-semibold rounded-xl transition"
-        >
-          {{ t.blog.allArticles }}
-          <i class="fas fa-arrow-right text-xs"></i>
-        </a>
-      </div>
-
     </div>
   </section>
 </template>

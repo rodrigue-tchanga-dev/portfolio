@@ -14,6 +14,9 @@ function downloadPDF() {
       <a href="./" class="text-slate-500 hover:text-slate-900 flex items-center gap-1.5 transition-colors text-xs">
         <i class="fas fa-arrow-left text-xs"></i> Portfolio
       </a>
+      <a href="?blog" class="text-slate-500 hover:text-slate-900 flex items-center gap-1.5 transition-colors text-xs">
+        <i class="fas fa-pen-nib text-xs"></i> {{ lang === 'fr' ? 'Blog technique' : 'Tech blog' }}
+      </a>
       <button @click="toggleLang"
         class="border border-slate-300 hover:border-slate-500 text-slate-500 hover:text-slate-800 rounded px-2 py-0.5 text-xs font-semibold transition">
         {{ lang === 'fr' ? 'EN' : 'FR' }}

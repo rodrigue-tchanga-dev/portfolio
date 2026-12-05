@@ -4,85 +4,47 @@ import { social } from '../config.js'
 defineProps({ t: Object, lang: String })
 defineEmits(['toggle-lang'])
 const open = ref(false)
-const links = ['about', 'skills', 'experience', 'projects', 'partners', 'contact']
+const links = ['services', 'projects', 'why', 'process']
 </script>
 
 <template>
-  <header class="fixed top-0 w-full z-50 bg-slate-900/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+  <header class="fixed top-0 w-full z-50 bg-paper border-b border-ink/10">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
 
-      <!-- Logo / Name -->
-      <a href="#" class="text-white font-bold text-lg tracking-tight">
-        RT <span class="text-sky-400">·</span>
+      <a href="#" class="font-display text-lg text-ink leading-none">
+        Rodrigue Tchanga<span class="text-accent">.</span>
       </a>
 
-      <!-- Desktop nav -->
-      <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a
-          v-for="key in links" :key="key"
-          :href="'#' + key"
-          class="text-slate-400 hover:text-white transition-colors"
-        >
+      <nav class="hidden md:flex items-center gap-7 text-base">
+        <a v-for="key in links" :key="key" :href="'#' + key"
+          class="text-ink/80 hover:text-ink transition-colors">
           {{ t.nav[key] }}
-        </a>
-        <a href="?blog" class="text-slate-400 hover:text-white transition-colors">
-          {{ t.nav.blog }}
         </a>
       </nav>
 
-      <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <!-- Social icons (desktop) -->
-        <div class="hidden md:flex items-center gap-1 mr-1">
-          <a :href="social.github" target="_blank" rel="noopener"
-            class="p-1.5 text-slate-400 hover:text-white transition-colors" aria-label="GitHub">
-            <i class="fab fa-github text-base"></i>
-          </a>
-          <a :href="social.linkedin" target="_blank" rel="noopener"
-            class="p-1.5 text-slate-400 hover:text-sky-400 transition-colors" aria-label="LinkedIn">
-            <i class="fab fa-linkedin text-base"></i>
-          </a>
-        </div>
-
-        <!-- Language toggle -->
-        <button
-          @click="$emit('toggle-lang')"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-700 text-slate-300 hover:border-sky-500 hover:text-sky-400 transition"
-        >
-          <i class="fas fa-globe text-xs"></i>
+      <div class="flex items-center gap-4">
+        <button @click="$emit('toggle-lang')"
+          class="text-xs font-semibold text-ink/80 hover:text-ink transition-colors tracking-wide">
           {{ lang === 'fr' ? 'EN' : 'FR' }}
         </button>
-
-        <!-- Hamburger mobile -->
-        <button @click="open = !open" class="md:hidden text-slate-400 hover:text-white">
+        <a href="#contact"
+          class="hidden sm:inline-flex px-4 py-2 rounded-full bg-ink text-paper text-base font-medium hover:bg-accent transition-colors">
+          {{ t.nav.contact }}
+        </a>
+        <button @click="open = !open" class="md:hidden text-ink" :aria-label="open ? 'Fermer' : 'Menu'">
           <i class="fas" :class="open ? 'fa-xmark' : 'fa-bars'"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div v-if="open" class="md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 flex flex-col gap-4">
-      <a
-        v-for="key in links" :key="key"
-        :href="'#' + key"
-        @click="open = false"
-        class="text-slate-300 hover:text-white text-sm font-medium"
-      >
+    <div v-if="open" class="md:hidden bg-paper border-t border-ink/10 px-5 py-5 flex flex-col gap-4">
+      <a v-for="key in [...links, 'contact']" :key="key" :href="'#' + key" @click="open = false"
+        class="font-display text-2xl text-ink">
         {{ t.nav[key] }}
       </a>
-      <a href="?blog" @click="open = false" class="text-slate-300 hover:text-white text-sm font-medium">
-        {{ t.nav.blog }}
-      </a>
-      <!-- Social links mobile -->
-      <div class="flex gap-5 pt-2 border-t border-slate-800">
-        <a :href="social.github" target="_blank" rel="noopener"
-          class="flex items-center gap-2 text-slate-400 hover:text-white text-sm transition-colors">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-        <a :href="social.linkedin" target="_blank" rel="noopener"
-          class="flex items-center gap-2 text-slate-400 hover:text-sky-400 text-sm transition-colors">
-          <i class="fab fa-linkedin"></i> LinkedIn
-        </a>
+      <div class="flex gap-5 pt-3 border-t border-ink/10 text-base text-ink/80">
+        <a :href="social.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a :href="social.github" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </header>

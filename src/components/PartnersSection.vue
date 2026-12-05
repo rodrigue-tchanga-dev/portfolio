@@ -1,34 +1,27 @@
 <script setup>
 defineProps({ t: Object })
+// Les chemins des locales ne passent pas par Vite : on ajoute la base (/portfolio/)
+const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, '')
 </script>
 
 <template>
-  <section id="partners" class="py-20 bg-slate-50">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-12">
-        <p class="text-sky-600 text-sm font-semibold tracking-widest uppercase mb-3">{{ t.partners.title }}</p>
-        <h2 class="text-3xl font-bold text-slate-900 mb-3">{{ t.partners.subtitle }}</h2>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-6">
-        <a
-          v-for="p in t.partners.items" :key="p.name"
-          :href="p.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group flex items-center gap-5 bg-white border border-slate-200 rounded-2xl px-8 py-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all max-w-sm w-full"
-        >
-          <div class="w-14 h-14 bg-sky-50 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-sky-100 transition-colors">
-            <i :class="['fas', p.icon]" class="text-sky-600 text-2xl"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <h3 class="text-slate-900 font-bold text-lg">{{ p.name }}</h3>
-              <i class="fas fa-arrow-up-right-from-square text-slate-400 text-xs group-hover:text-sky-500 transition-colors"></i>
+  <section id="partners" class="py-20 md:py-24">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="grid md:grid-cols-12 gap-6 md:gap-8 pt-6 border-t border-ink/15">
+        <p class="md:col-span-3 text-base text-ink/80">{{ t.partners.title }}</p>
+        <div class="md:col-span-9 space-y-6">
+          <a v-for="p in t.partners.items" :key="p.name" v-reveal :href="p.url" target="_blank" rel="noopener noreferrer"
+            class="group flex flex-col sm:flex-row sm:items-center gap-6 p-6 rounded-sm bg-steel-light hover:bg-ink transition-colors duration-300">
+            <div class="w-28 h-28 shrink-0 rounded-sm bg-paper flex items-center justify-center p-2">
+              <img v-if="p.logo" :src="asset(p.logo)" :alt="'Logo ' + p.name" class="w-full h-full object-contain scale-110">
             </div>
-            <p class="text-slate-500 text-sm leading-relaxed">{{ p.description }}</p>
-          </div>
-        </a>
+            <div class="flex-1">
+              <span class="font-display text-xl md:text-2xl text-ink group-hover:text-paper transition-colors">{{ p.name }}</span>
+              <p class="text-ink-soft group-hover:text-paper/85 mt-1 max-w-2xl transition-colors">{{ p.description }}</p>
+            </div>
+            <span class="text-2xl text-ink group-hover:text-accent-light transition-all group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
