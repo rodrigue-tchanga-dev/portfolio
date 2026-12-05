@@ -6,8 +6,8 @@ import memoireLesson3Fr from './csharp-memoire/fr/03-pourquoi-long-occupe-8-octe
 import memoireLesson3En from './csharp-memoire/en/03-pourquoi-long-occupe-8-octets.md?raw'
 import memoireLesson4Fr from './csharp-memoire/fr/04-pourquoi-bool-occupe-1-octet.md?raw'
 import memoireLesson4En from './csharp-memoire/en/04-pourquoi-bool-occupe-1-octet.md?raw'
-import memoireLesson5Fr from './csharp-memoire/fr/05-Le processeur.md?raw'
-import memoireLesson5En from './csharp-memoire/en/05-Le processeur.md?raw'
+import memoireLesson5Fr from './csharp-memoire/fr/07-le-processeur.md?raw'
+import memoireLesson5En from './csharp-memoire/en/07-le-processeur.md?raw'
 import memoireLesson6Fr from './csharp-memoire/fr/06-pourquoi-string-n-occupe-pas-taille-fixe.md?raw'
 import memoireLesson6En from './csharp-memoire/en/06-pourquoi-string-n-occupe-pas-taille-fixe.md?raw'
 
