@@ -5,14 +5,16 @@ defineProps({ t: Object, lang: String })
 defineEmits(['toggle-lang'])
 const open = ref(false)
 const links = ['services', 'projects', 'why', 'process']
+const logo = import.meta.env.BASE_URL + 'logo.svg'
 </script>
 
 <template>
   <header class="fixed top-0 w-full z-50 bg-paper border-b border-ink/10">
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
 
-      <a href="#" class="font-display text-lg text-ink leading-none">
-        Rodrigue Tchanga<span class="text-accent">.</span>
+      <a href="#" class="flex items-center gap-2.5 font-display text-lg text-ink leading-none">
+        <img :src="logo" alt="" width="32" height="38" class="h-9 w-auto">
+        <span>Rodrigue Tchanga<span class="text-accent">.</span></span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-base">
