@@ -316,7 +316,7 @@ export default {
     items: [
       {
         name: 'ED Factory',
-        description: 'Digital studio specialized in custom web solutions. Collaboration on multiple development and design projects.',
+        description: 'Digital studios entrust me with building projects for their own clients. With ED Factory, I have worked on several design and development projects.',
         url: 'https://ed-factory.com/',
         logo: '/partners/ed-factory.png',
         icon: 'fa-rocket',

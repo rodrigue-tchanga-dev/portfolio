@@ -10,7 +10,7 @@ const asset = (path) => import.meta.env.BASE_URL + path.replace(/^\//, '')
       <div class="grid md:grid-cols-12 gap-6 md:gap-8 pt-6 border-t border-ink/15">
         <p class="md:col-span-3 text-base text-ink/80">{{ t.partners.title }}</p>
         <div class="md:col-span-9 space-y-6">
-          <a v-for="p in t.partners.items" :key="p.name" v-reveal :href="p.url" target="_blank" rel="noopener noreferrer"
+          <a v-for="p in t.partners.items" :key="p.name" v-reveal :href="p.url" target="_blank" rel="noopener"
             class="group flex flex-col sm:flex-row sm:items-center gap-6 p-6 rounded-sm bg-steel-light hover:bg-ink transition-colors duration-300">
             <div class="w-28 h-28 shrink-0 rounded-sm bg-paper flex items-center justify-center p-2">
               <img v-if="p.logo" :src="asset(p.logo)" :alt="'Logo ' + p.name" class="w-full h-full object-contain scale-110">

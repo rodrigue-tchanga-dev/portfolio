@@ -316,7 +316,7 @@ export default {
     items: [
       {
         name: 'ED Factory',
-        description: 'Studio digital spécialisé dans la création de solutions web sur mesure. Collaboration sur plusieurs projets de développement et de conception.',
+        description: 'Des studios digitaux me confient le développement de projets pour leurs propres clients. Avec ED Factory, j’ai travaillé sur plusieurs projets de conception et de développement.',
         url: 'https://ed-factory.com/',
         logo: '/partners/ed-factory.png',
         icon: 'fa-rocket',
