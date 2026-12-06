@@ -26,7 +26,6 @@ defineProps({ t: Object, lang: String })
         </div>
         <ul class="md:col-span-4 space-y-3 text-paper/80 md:text-right">
           <li><a :href="social.linkedin" target="_blank" rel="noopener" class="hover:text-paper">LinkedIn ↗</a></li>
-          <li><a :href="social.github" target="_blank" rel="noopener" class="hover:text-paper">GitHub ↗</a></li>
         </ul>
       </div>
     </div>

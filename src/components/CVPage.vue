@@ -46,8 +46,6 @@ function downloadPDF() {
           <span>{{ t.contact.email }}</span>
           <span class="cv-dot">·</span>
           <a :href="social.linkedin">LinkedIn</a>
-          <span class="cv-dot">·</span>
-          <a :href="social.github">GitHub</a>
         </div>
       </header>
 

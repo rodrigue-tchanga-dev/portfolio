@@ -44,7 +44,6 @@ const links = ['services', 'projects', 'why', 'process']
       </a>
       <div class="flex gap-5 pt-3 border-t border-ink/10 text-base text-ink/80">
         <a :href="social.linkedin" target="_blank" rel="noopener">LinkedIn</a>
-        <a :href="social.github" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </header>
